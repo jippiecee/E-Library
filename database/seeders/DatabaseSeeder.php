@@ -18,8 +18,8 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::factory()->create([
-            'name' => 'Abqory',
-            'email' => 'abqory@gmail.com',
+            'name' => 'admin',
+            'email' => 'admin@gmail.com',
             'role' => 'admin',
             'password' => bcrypt('1234567'),
         ]);

@@ -28,7 +28,7 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased text-gray-900 bg-gray-100">
+    <body style="background: #07080f; margin: 0;">
 
         
         <div class="min-h-screen flex {{ (auth()->user()->role ?? 'user') === 'user' ? 'flex-col' : '' }} bg-gray-100">

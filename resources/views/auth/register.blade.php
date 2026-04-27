@@ -7,7 +7,10 @@
             </div>
             
             <h1 class="text-3xl font-bold text-gray-800 text-center mt-4">Create an account</h1>
-            <p class="text-gray-500 text-center mb-8">Register to start your digital library.</p>
+            <p class="text-gray-500 text-center mb-6">Register to start your digital library.</p>
+
+            <!-- Session Status (match login view) -->
+            <x-auth-session-status class="mb-4" :status="session('status')" />
 
             <!-- Menampilkan error global jika ada -->
             @if ($errors->any())
@@ -195,8 +198,18 @@
                     </button>
                 </div>
 
+                <!-- Divider (match login view) -->
+                <div class="relative my-6">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-300"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-3 bg-white text-gray-500">or</span>
+                    </div>
+                </div>
+
                 <!-- Login Link -->
-                <div class="text-center pt-2">
+                <div class="text-center">
                     <p class="text-gray-600">
                         Already have an account? 
                         <a href="{{ route('login') }}" class="font-semibold text-blue-700 hover:text-blue-800 hover:underline transition">

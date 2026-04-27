@@ -1,5 +1,6 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
 import forms from '@tailwindcss/forms';
+import colors from 'tailwindcss/colors';
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -11,6 +12,10 @@ export default {
 
     theme: {
         extend: {
+            colors: {
+                // map green palette to purple so existing "green-..." classes render as purple
+                green: colors.purple,
+            },
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },

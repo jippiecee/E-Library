@@ -56,8 +56,43 @@ class Dashboard extends Component
 
     public function borrowBook($bookId)
     {
-        // Redirect ke halaman peminjaman dengan book_id terpilih
-        return redirect()->route('loans', ['book_id' => $bookId]);
+        if (!auth()->check()) {
+            return redirect()->route('login');
+        }
+
+        $book = Book::findOrFail($bookId);
+
+        if ($book->stok <= 0) {
+            session()->flash('error', 'Buku ini sedang tidak tersedia.');
+            return;
+        }
+
+        // Cek apakah user sudah meminjam buku ini dan belum dikembalikan
+        $existingLoan = Loan::where('user_id', auth()->id())
+            ->where('book_id', $bookId)
+            ->where('status', 'dipinjam')
+            ->first();
+
+        if ($existingLoan) {
+            session()->flash('error', 'Anda sudah meminjam buku ini.');
+            return;
+        }
+
+        // Buat peminjaman baru
+        Loan::create([
+            'user_id' => auth()->id(),
+            'book_id' => $bookId,
+            'tanggal_pinjam' => now(),
+            'tanggal_kembali' => now()->addDays(7),
+            'status' => 'dipinjam',
+        ]);
+
+        // Kurangi stok
+        $book->decrement('stok');
+
+        auth()->user()->notify(new \App\Notifications\BookBorrowed($book));
+
+        session()->flash('message', 'Buku berhasil dipinjam!');
     }
 
     public function render()

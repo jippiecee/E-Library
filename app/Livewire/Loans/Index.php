@@ -37,6 +37,10 @@ class Index extends Component
         // Jika ada book_id dari URL, buka modal otomatis
         if (request()->has('book_id')) {
             $this->bookId = request()->query('book_id');
+            // If a user is authenticated, default the userId to them to simplify borrowing flow
+            if (auth()->check()) {
+                $this->userId = auth()->id();
+            }
             $this->showModal = true;
         }
     }
@@ -57,12 +61,21 @@ class Index extends Component
         $this->reset(['userId','bookId']);
         $this->tanggalPinjam = now()->format('Y-m-d');
         $this->tanggalKembali = now()->addDays(7)->format('Y-m-d');
+        // If user is logged in, pre-select them as borrower
+        if (auth()->check()) {
+            $this->userId = auth()->id();
+        }
         $this->showModal = true;
 
     }
 
     public function save()
     {
+        // If the current user is authenticated and userId wasn't set (user flow), default it
+        if (auth()->check() && empty($this->userId)) {
+            $this->userId = auth()->id();
+        }
+
         $this->validate();
         $book = Book::find($this->bookId);
 
